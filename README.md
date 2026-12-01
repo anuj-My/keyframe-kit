@@ -12,8 +12,21 @@ A free, open-source panel for **Adobe After Effects** and **Premiere Pro** that:
 
 ## Install (no coding needed)
 
-1. Go to the [**Releases**](../../releases) page and download the latest `CacheKit-vX.Y.Z.zip`.
+### ⬇️ [Download CacheKit (latest release)](https://github.com/anuj-My/cachekit-adobe/releases/latest)
+
+1. On the release page, under **Assets**, download `CacheKit-vX.Y.Z.zip`. Don't use the "Source code" downloads. They contain only the code, not the ready-to-install plugin.
 2. Unzip it. Keep all the files together.
+3. Open **`SETUP.txt`** inside the unzipped folder. It has short step-by-step instructions for After Effects and Premiere Pro. The same steps are below.
+
+The zip contains:
+
+```
+SETUP.txt              ← start here
+Install-Windows.bat    After Effects installer (Windows)
+Install-Mac.command    After Effects installer (Mac)
+ae-cep/                After Effects panel
+premiere-uxp/          Premiere Pro plugin
+```
 
 ### After Effects (2021 or newer)
 
