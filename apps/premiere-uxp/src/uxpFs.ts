@@ -1,4 +1,4 @@
-import type { FileEntry, IFileSystem } from "@cachekit/core";
+import type { FileEntry, IFileSystem } from "@kfk/core";
 
 declare const require: (name: string) => any;
 

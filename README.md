@@ -1,47 +1,74 @@
-# CacheKit
+# Keyframe Kit
 
-A free, open-source panel for **Adobe After Effects** and **Premiere Pro** that:
+[![CI](https://github.com/anuj-My/keyframe-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/anuj-My/keyframe-kit/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/anuj-My/keyframe-kit)](../../releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-1. **Cleans cache.** It scans the Media Cache, Media Cache DB, Premiere preview files and any folders you add, shows the size of each, and safely deletes old files. In After Effects it can also purge RAM.
-2. **Adds or removes adjustment layers** in one click.
-3. **Adds or removes text layers** in one click.
+**A free, open-source toolkit for Adobe After Effects and Premiere Pro.** One panel, 13 tools, the kind of everyday helpers that usually come as separate paid scripts.
 
-> **Early version.** CacheKit has not been fully tested inside After Effects and Premiere yet. Try it on a test project first.
+> **Early version.** Every tool is covered by automated tests that run the real scripts against a simulated After Effects (see [Testing](#testing)), but they have not all been tried inside After Effects yet. Try them on a test project first, and please [tell us how it went](../../issues/new/choose).
+
+## The tools
+
+| Tool | What it does | AE | Premiere |
+|------|--------------|:--:|:--:|
+| **Grid Layout** | Turns selected layers into a split-screen grid (auto or fixed rows/columns, gap, padding, fill or fit). It can also animate the grid in: fade, pop, zoom, rise or slide, one by one, center-out, diagonal, random or all together. | ✓ | |
+| **Align & Distribute** | Aligns layers to the comp or to each other, centers them and spaces them evenly. Takes rotation and scale into account. | ✓ | |
+| **Anchor Point** | Moves the anchor to any corner, edge or the center without moving the layer. Keyframes are kept. | ✓ | |
+| **Animate In / Out** | One-click entrance and exit animations: fade, pop with overshoot, zoom, rise, slide, blur, and type-on for text. Can stagger across layers. | ✓ | |
+| **Ease Keyframes** | Easy ease, smooth, strong, snap in/out, linear and hold, or your own in/out influence. | ✓ | |
+| **Stagger Layers** | Offsets layers by N frames, or plays them back to back with an overlap. | ✓ | |
+| **Expression Presets** | Adds wiggle, bounce (overshoot), loop, ping-pong, continue and spin with no code. Can also remove expressions. | ✓ | |
+| **Camera Shake** | Handheld or impact shake for the whole comp (through a control null) or for selected layers, with sliders you can keyframe. | ✓ | |
+| **Number Counter** | Animated count-up/down text with prefix, suffix, decimals and 1,000 separators. | ✓ | |
+| **Quick Layers** | One-click adjustment and text layers, and bulk remove. | ✓ | ✓ |
+| **Batch Rename** | Renames layers with numbering, e.g. `Shot 01`, `Shot 02`. | ✓ | |
+| **Layer Utilities** | Null controller, precompose each layer, reverse layer order, set the work area to the selection, add comps to the render queue. | ✓ | |
+| **Cache Cleaner** | Measures and safely deletes Media Cache, previews and disk cache. Purges RAM in AE. | ✓ | ✓ |
+
+Every After Effects action is **one undo step** (Ctrl/Cmd + Z), and locked layers are never touched.
 
 ---
 
 ## Install (no coding needed)
 
-1. Go to the [**Releases**](../../releases) page and download the latest `CacheKit-vX.Y.Z.zip`.
-2. Unzip it. Keep all the files together.
+### ⬇️ [Download Keyframe Kit (latest release)](../../releases/latest)
+
+1. On the release page, under **Assets**, download `Keyframe-Kit-vX.Y.Z.zip`. Don't use the "Source code" downloads. They contain only the code, not the ready-to-install plugin.
+2. Unzip it and keep all the files together.
+3. Follow the steps below. They are also in **`SETUP.txt`** inside the zip.
 
 ### After Effects (2021 or newer)
+
+**Windows**
+1. Double-click `Install-Windows.bat`. If Windows shows a blue warning, click **More info → Run anyway**.
+2. Restart After Effects, then go to **Window → Extensions → Keyframe Kit**.
 
 **Mac**
 1. Open **Terminal** (Cmd + Space, type "Terminal", press Enter).
 2. Type `bash` and a space, drag `Install-Mac.command` into the Terminal window, then press **Enter**.
-3. Quit After Effects (Cmd + Q), reopen it, then go to **Window → Extensions → CacheKit**.
+3. Quit After Effects (Cmd + Q), reopen it, then go to **Window → Extensions → Keyframe Kit**.
 
-**Windows**
-1. Double-click `Install-Windows.bat`. If Windows shows a blue warning, click **More info → Run anyway**.
-2. Restart After Effects, then go to **Window → Extensions → CacheKit**.
+Updating works the same way: run the installer from the new zip. It also removes the older **CacheKit** panel, which Keyframe Kit replaces. To remove Keyframe Kit, run `Uninstall-Windows.bat` or `Uninstall-Mac.command`.
 
 <details>
 <summary>What the installer does / manual install</summary>
 
 The installer:
 - sets `PlayerDebugMode = 1` for CSXS versions 9–13, which lets After Effects load panels that aren't signed
-- copies the `ae-cep` folder to the CEP extensions folder as `com.cachekit.ae`:
-  - Mac: `~/Library/Application Support/Adobe/CEP/extensions/`
+- copies the `ae-cep` folder into the CEP extensions folder as `com.keyframekit.ae`:
   - Windows: `%APPDATA%\Adobe\CEP\extensions\`
+  - Mac: `~/Library/Application Support/Adobe/CEP/extensions/`
 - on Mac, removes the "downloaded from the internet" flag
 
 To do the same by hand:
-- **Mac:** run `defaults write com.adobe.CSXS.12 PlayerDebugMode 1`, use the matching version number for your After Effects, and copy the folder.
-- **Windows:** run `reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f` and copy the folder.
+- **Windows:** run `reg add HKCU\Software\Adobe\CSXS.12 /v PlayerDebugMode /t REG_SZ /d 1 /f`, then copy the folder.
+- **Mac:** run `defaults write com.adobe.CSXS.12 PlayerDebugMode 1`, using the number that matches your After Effects version, then copy the folder.
 </details>
 
 ### Premiere Pro (25.6 or newer)
+
+Premiere gets **Cache Cleaner** and **Quick Layers**. The motion tools rely on After Effects scripting, which Premiere doesn't have.
 
 1. Install **UXP Developer Tool** from the Creative Cloud app (under *All apps*).
 2. Open it, click **Add Plugin**, and pick `premiere-uxp/manifest.json` from the unzipped folder.
@@ -54,32 +81,24 @@ To do the same by hand:
 
 ## How to use
 
-**Cache tab**
-- Set **"Only files older than N days"**. 0 means everything.
-- Click **Scan** to see how big each cache folder is. To scan another folder, type its path and click **Add**.
-- Tick the folders you want to clean, then click **Delete selected**. The first click shows how much will be deleted. Click it again to confirm.
-- **Purge RAM** (After Effects only) clears AE's memory cache.
+Open the panel and pick a tool from the library (you can type in the search box). **← Tools** takes you back. Each tool remembers its settings.
 
-**Layers tab**
-- **+ Adjustment layer** and **+ Text layer** add a layer.
-- **Duration (s)** sets its length, and 0 means full length. Premiere doesn't use this setting yet.
-- **Remove** next to a count deletes those layers.
+Most tools work on the **layers you select in the timeline** of the active comp, and timed tools start at the **playhead**. If something is missing, the status bar at the bottom says what to do (for example, *"Select at least 2 unlocked layers in the timeline."*).
 
-### Safety
-
-CacheKit only deletes files **inside** the cache folders it scanned. It refuses drive roots, your home folder, Documents, Desktop and system folders as cache folders. It never follows symlinks and skips files that are in use. Deleting always takes two clicks. The unit tests in `packages/core/test` cover these rules.
+**Cache Cleaner:** set *"Only files older than N days"* (0 means everything), click **Scan**, tick folders, then click **Delete selected** twice to confirm. It only deletes files *inside* the cache folders it scanned. It refuses drive roots, your home folder, Documents, Desktop and system folders, never follows symlinks, and skips files that are in use.
 
 ---
 
 ## Development
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+You need [Node.js](https://nodejs.org) 18 or newer. You don't need After Effects to develop or run the tests.
 
 ```bash
 npm install
-npm run check      # typecheck + tests + build
-npm run build      # → dist/ (both panels + installers, ready to zip)
-npm run watch      # rebuild on save
+npm run check      # typecheck + all tests + build
+npm run build      # → dist/ (both panels + installers)
+npm run watch      # rebuild on save (TypeScript and .jsx)
+npm run release    # → release/Keyframe-Kit-vX.Y.Z.zip
 npm run install:ae # copy dist/ae-cep into your CEP extensions folder
 ```
 
@@ -88,33 +107,39 @@ To debug the After Effects panel, open `http://localhost:8088` in Chrome while t
 ### Project layout
 
 ```
-packages/core      Pure TS: cache paths, safety guard, scan/delete, settings (unit-tested)
-packages/ui        Shared panel UI (plain DOM, works in CEP + UXP) + styles.css
-apps/ae-cep        After Effects: CEP manifest, ExtendScript (jsx/host.jsx), Node fs adapter
-apps/premiere-uxp  Premiere Pro: UXP manifest v5, premierepro API adapter, UXP fs adapter
-installers/        Install-Mac.command, Install-Windows.bat, SETUP.txt (copied into dist/)
-scripts/           build.mjs (esbuild → dist/), install-cep.mjs
+packages/core        Pure TS: cache paths, safety guard, scan/delete, settings, host adapter types
+packages/ui          Panel UI (plain DOM, works in CEP + UXP)
+  src/index.ts         shell: tool library, search, tool view, status bar
+  src/tools/catalog.ts every tool's definition (fields + buttons)
+  src/tools/form.ts    renders a tool's fields and buttons
+  src/tools/*.ts       tools with custom UI (cache, layers)
+apps/ae-cep          After Effects (CEP)
+  jsx/*.jsx            ExtendScript, one file per tool group; the build joins them into jsx/host.jsx
+  src/                 panel entry, AE adapter (runs kfk_* functions), Node fs adapter
+  static/              CEP manifest, index.html
+  test/                simulated AE (aeMock.ts), tool tests, ES3 checks, end-to-end panel test
+apps/premiere-uxp    Premiere Pro (UXP manifest v5, premierepro adapter)
+installers/          Install/Uninstall scripts + SETUP.txt (copied into dist/)
+scripts/             build, release zip, host-script joiner, local AE install
+test/                release checks: dist layout, versions, installers, release zip
+.github/             CI and release workflows, issue and pull request templates
 ```
 
-See [plan.md](plan.md) for the roadmap.
+### Testing
 
-### Making a release
+`npm test` runs 150+ tests, and GitHub Actions runs them on Windows, macOS and Linux for every pull request. Each tool's script runs against a **simulated After Effects** (`apps/ae-cep/test/aeMock.ts`). The mock is strict where AE is strict and only allows ES3 built-ins. An end-to-end test clicks every button in the panel, and the installers are run against a temporary profile. The mock is not After Effects, so testing in the real app is still on the list below.
 
-1. Bump `version` in `package.json` and in both manifests.
-2. Run `npm run check`.
-3. Zip the **contents** of `dist/` as `CacheKit-vX.Y.Z.zip`.
-4. On GitHub, go to **Releases → Draft a new release**, create a tag such as `v0.1.0`, attach the zip and publish.
+**Adding a tool, the test suite, and making a release:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Status
 
-- [x] Core logic + 15 unit tests
-- [x] Both plugins typecheck and build
-- [ ] After Effects: test every button inside the app
+- [x] 13 tools, 150+ automated tests, CI on Windows, macOS and Linux
+- [ ] After Effects: try every tool inside the app ([help wanted](../../issues/new?template=test_report.yml))
 - [ ] Premiere: verify the UXP timeline calls in `apps/premiere-uxp/src/pproAdapter.ts`
 - [ ] Premiere: apply the layer duration setting
-- [ ] Signed packages (`.zxp` / `.ccx`)
+- [ ] Signed packages (`.zxp` / `.ccx`) for one-click install
 
-Contributions and bug reports are welcome. Please open an issue.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

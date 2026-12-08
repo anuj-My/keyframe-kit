@@ -16,9 +16,9 @@ const base =
   platform() === "win32"
     ? join(process.env.APPDATA || join(homedir(), "AppData", "Roaming"), "Adobe", "CEP", "extensions")
     : join(homedir(), "Library", "Application Support", "Adobe", "CEP", "extensions");
-const dest = join(base, "com.cachekit.ae");
+const dest = join(base, "com.keyframekit.ae");
 
 mkdirSync(base, { recursive: true });
 rmSync(dest, { recursive: true, force: true });
 cpSync(src, dest, { recursive: true });
-console.log(`Installed to ${dest}\nRestart After Effects, then open Window > Extensions > CacheKit.`);
+console.log(`Installed to ${dest}\nRestart After Effects, then open Window > Extensions > Keyframe Kit.`);

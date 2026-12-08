@@ -1,27 +1,33 @@
-CACHEKIT - QUICK SETUP
-======================
+KEYFRAME KIT - QUICK SETUP
+==========================
 
 Unzip this folder first. Keep all the files together.
 
 
-AFTER EFFECTS
--------------
+AFTER EFFECTS (2021 or newer)
+-----------------------------
+
+WINDOWS:
+  1. Double-click "Install-Windows.bat".
+     (If Windows shows a blue warning, click "More info" > "Run anyway".)
+  2. Restart After Effects, then go to Window > Extensions > Keyframe Kit
 
 MAC:
   1. Open Terminal (Cmd + Space, type "Terminal", press Enter).
   2. Type  bash  and a space, drag "Install-Mac.command" into the Terminal
      window, then press Enter.
   3. Quit After Effects (Cmd + Q), reopen it, then go to
-     Window > Extensions > CacheKit
+     Window > Extensions > Keyframe Kit
 
-WINDOWS:
-  1. Double-click "Install-Windows.bat".
-     (If Windows shows a blue warning, click "More info" > "Run anyway".)
-  2. Restart After Effects, then go to Window > Extensions > CacheKit
+  To update, run the installer from the new zip.
+  To remove, run Uninstall-Windows.bat or Uninstall-Mac.command.
+  (The installer also removes the older "CacheKit" panel.)
 
 
 PREMIERE PRO (version 25.6 or newer)
 ------------------------------------
+
+  Premiere gets the Cache Cleaner and Quick Layers tools.
 
   1. Install "UXP Developer Tool" from the Creative Cloud app (All apps).
   2. Open it, click "Add Plugin", and pick premiere-uxp/manifest.json
@@ -36,7 +42,9 @@ PREMIERE PRO (version 25.6 or newer)
 HOW TO USE
 ----------
 
-  Cache tab:  Scan > tick folders > Delete selected > click again to confirm.
-  Layers tab: + Adjustment layer / + Text layer to add, Remove to delete.
+  Open the panel and pick a tool. "<- Tools" goes back to the list.
+  Most tools work on the layers you SELECT in the timeline, starting at
+  the PLAYHEAD. Every action is one undo step (Ctrl/Cmd + Z).
+  If something is missing, the status bar at the bottom tells you.
 
 This is an early version. Try it on a test project first.

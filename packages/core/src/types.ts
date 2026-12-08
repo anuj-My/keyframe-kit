@@ -66,4 +66,10 @@ export interface IHostAdapter {
   addTextLayer(opts: TextOpts): Promise<void>;
   countLayers(kind: LayerKind): Promise<number>;
   removeLayers(kind: LayerKind): Promise<RemoveResult>;
+  /**
+   * Runs a host tool script (After Effects: a kfk_* function in jsx/host.jsx) with one
+   * options object and returns its status message. Hosts without tool scripts leave it out,
+   * and the panel hides the tools that need it.
+   */
+  runTool?(fn: string, opts: Record<string, unknown>): Promise<string>;
 }

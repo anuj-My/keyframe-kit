@@ -4,7 +4,7 @@ import {
   type LayerKind,
   type PathEnv,
   sharedMediaCacheLocations,
-} from "@cachekit/core";
+} from "@kfk/core";
 
 /** Run an ExtendScript expression in After Effects and return its string result. */
 export function evalScript(code: string): Promise<string> {
@@ -16,11 +16,14 @@ export function evalScript(code: string): Promise<string> {
     }
     cep.evalScript(code, (res: string) => {
       if (typeof res === "string" && res.startsWith("ERR:")) reject(new Error(res.slice(4)));
-      else if (res === "EvalScript error.") reject(new Error("ExtendScript error. Is jsx/host.jsx loaded?"));
+      else if (res === "EvalScript error.") reject(new Error("After Effects script error. Reinstall the panel and restart After Effects."));
       else resolve(res);
     });
   });
 }
+
+/** Tool scripts are the kfk_* functions in jsx/host.jsx. JSON is valid ExtendScript, so options pass as a literal. */
+const TOOL_FN = /^kfk_[A-Za-z0-9]+$/;
 
 export function createAeAdapter(env: PathEnv): IHostAdapter {
   return {
@@ -37,26 +40,36 @@ export function createAeAdapter(env: PathEnv): IHostAdapter {
     },
 
     async purgeMemory() {
-      await evalScript("ck_purge()");
+      await evalScript("kfk_purge()");
     },
 
     async addAdjustmentLayer(opts) {
-      await evalScript(`ck_addAdjustment(${num(opts.durationSeconds)})`);
+      await evalScript(`kfk_addAdjustment(${num(opts.durationSeconds)})`);
     },
 
     async addTextLayer(opts) {
-      await evalScript(`ck_addText(${JSON.stringify(opts.text ?? "")}, ${num(opts.durationSeconds)})`);
+      await evalScript(`kfk_addText(${toLiteral(opts.text ?? "")}, ${num(opts.durationSeconds)})`);
     },
 
     async countLayers(kind: LayerKind) {
-      return Number(await evalScript(`ck_count(${JSON.stringify(kind)})`)) || 0;
+      return Number(await evalScript(`kfk_count(${JSON.stringify(kind)})`)) || 0;
     },
 
     async removeLayers(kind: LayerKind) {
-      const [removed, skipped] = (await evalScript(`ck_remove(${JSON.stringify(kind)})`)).split(",").map(Number);
+      const [removed, skipped] = (await evalScript(`kfk_remove(${JSON.stringify(kind)})`)).split(",").map(Number);
       return { removed: removed || 0, skipped: skipped || 0 };
     },
+
+    async runTool(fn, opts) {
+      if (!TOOL_FN.test(fn)) throw new Error(`Not a tool function: ${fn}`);
+      return evalScript(`${fn}(${toLiteral(opts)})`);
+    },
   };
+}
+
+/** JSON as an ExtendScript literal. JSON allows U+2028/U+2029 in strings, ES3 does not. */
+export function toLiteral(value: unknown): string {
+  return JSON.stringify(value).split(String.fromCharCode(0x2028)).join("\\u2028").split(String.fromCharCode(0x2029)).join("\\u2029");
 }
 
 function num(n: number | undefined): number {

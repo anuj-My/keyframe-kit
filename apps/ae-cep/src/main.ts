@@ -1,4 +1,4 @@
-import { mountApp } from "@cachekit/ui";
+import { mountApp } from "@kfk/ui";
 import { createAeAdapter } from "./aeAdapter";
 import { cepRequire, createNodeFs } from "./nodeFs";
 
@@ -17,7 +17,7 @@ function start() {
       storage: window.localStorage,
     });
   } catch (e) {
-    root.textContent = `CacheKit failed to start: ${e instanceof Error ? e.message : String(e)}`;
+    root.textContent = `Keyframe Kit failed to start: ${e instanceof Error ? e.message : String(e)}`;
   }
 }
 

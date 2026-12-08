@@ -1,0 +1,24 @@
+name: Tool idea
+description: Suggest a new tool or an improvement to an existing one.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do faster?
+      description: Describe the task in your own workflow. If a paid script does this, you can name it, but describe what it does in your own words.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      multiple: true
+      options:
+        - After Effects
+        - Premiere Pro
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would it work in the panel?
+      description: Buttons, settings, what gets selected first.

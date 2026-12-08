@@ -1,0 +1,50 @@
+name: I tested a tool
+description: Tried a tool in After Effects or Premiere? Tell us whether it worked, even if everything was fine.
+title: "Test report: "
+labels: [test-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The tools are covered by automated tests against a simulated After Effects, but they haven't all been run in the real app yet.
+        Reports that say "it works" are just as useful as bug reports. Thank you!
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - Grid Layout
+        - Align & Distribute
+        - Anchor Point
+        - Animate In / Out
+        - Ease Keyframes
+        - Stagger Layers
+        - Expression Presets
+        - Camera Shake
+        - Number Counter
+        - Quick Layers
+        - Batch Rename
+        - Layer Utilities
+        - Cache Cleaner
+        - Installer / setup
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App version and OS
+      placeholder: "After Effects 2024 (24.6), macOS 15"
+    validations:
+      required: true
+  - type: checkboxes
+    id: result
+    attributes:
+      label: Result
+      options:
+        - label: Every button I tried did what it says
+        - label: Ctrl/Cmd + Z undid each action in one step
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything odd? (buttons tried, layer types used, problems)

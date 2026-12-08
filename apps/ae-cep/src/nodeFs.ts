@@ -1,4 +1,4 @@
-import type { FileEntry, IFileSystem } from "@cachekit/core";
+import type { FileEntry, IFileSystem } from "@kfk/core";
 
 /** Node.js `require` exposed by CEP when --enable-nodejs is on. */
 export function cepRequire<T = any>(name: string): T {
