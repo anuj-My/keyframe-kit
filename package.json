@@ -1,6 +1,6 @@
 {
-  "name": "cachekit",
-  "version": "0.1.0",
+  "name": "keyframe-kit",
+  "version": "0.2.0",
   "private": true,
   "description": "Cache cleaner + adjustment/text layer tools for Premiere Pro (UXP) and After Effects (CEP).",
   "type": "module",
@@ -14,7 +14,9 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "acorn": "^8.19.0",
     "esbuild": "^0.25.0",
+    "happy-dom": "^21.0.4",
     "typescript": "^5.6.0",
     "vitest": "^3.0.0"
   }

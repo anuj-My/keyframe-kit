@@ -2,9 +2,10 @@
 //   node scripts/build.mjs          one-off build
 //   node scripts/build.mjs --watch  rebuild on change
 import * as esbuild from "esbuild";
-import { cpSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, watch as watchDir, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { JSX_DIR, joinJsx } from "./jsx.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const watch = process.argv.includes("--watch");
@@ -21,10 +22,14 @@ for (const app of apps) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
-  // Static files: manifest, html, jsx, plus the shared stylesheet.
+  // Static files: manifest and html, the shared stylesheet, and (AE) the joined host script.
   const copyStatic = () => {
     cpSync(join(root, "apps", app.name, "static"), out, { recursive: true });
     cpSync(join(root, "packages", "ui", "src", "styles.css"), join(out, "styles.css"));
+    if (app.name === "ae-cep") {
+      mkdirSync(join(out, "jsx"), { recursive: true });
+      writeFileSync(join(out, "jsx", "host.jsx"), joinJsx());
+    }
   };
   copyStatic();
 
@@ -45,6 +50,7 @@ for (const app of apps) {
   if (watch) {
     const ctx = await esbuild.context(options);
     await ctx.watch();
+    if (app.name === "ae-cep") watchDir(JSX_DIR, copyStatic); // esbuild doesn't see .jsx files
   } else {
     await esbuild.build(options);
   }

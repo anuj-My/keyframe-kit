@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.cachekit.ae" ExtensionBundleVersion="0.1.0" ExtensionBundleName="CacheKit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.keyframekit.ae" ExtensionBundleVersion="0.2.0" ExtensionBundleName="Keyframe Kit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="com.cachekit.ae.panel" Version="0.1.0" />
+    <Extension Id="com.keyframekit.ae.panel" Version="0.2.0" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>
@@ -16,7 +16,7 @@
     </RequiredRuntimeList>
   </ExecutionEnvironment>
   <DispatchInfoList>
-    <Extension Id="com.cachekit.ae.panel">
+    <Extension Id="com.keyframekit.ae.panel">
       <DispatchInfo>
         <Resources>
           <MainPath>./index.html</MainPath>
@@ -31,9 +31,9 @@
         </Lifecycle>
         <UI>
           <Type>Panel</Type>
-          <Menu>CacheKit</Menu>
+          <Menu>Keyframe Kit</Menu>
           <Geometry>
-            <Size><Height>560</Height><Width>320</Width></Size>
+            <Size><Height>640</Height><Width>340</Width></Size>
             <MinSize><Height>300</Height><Width>260</Width></MinSize>
           </Geometry>
         </UI>

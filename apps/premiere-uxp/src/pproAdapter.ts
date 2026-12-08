@@ -5,7 +5,7 @@ import {
   type PathEnv,
   premierePreviewLocations,
   sharedMediaCacheLocations,
-} from "@cachekit/core";
+} from "@kfk/core";
 
 declare const require: (name: string) => any;
 
@@ -14,7 +14,7 @@ declare const require: (name: string) => any;
  *
  * Creating an adjustment layer or a graphic through the API is limited, so v1 uses
  * TEMPLATE ITEMS: the user creates one project item named exactly TEMPLATE_NAMES[kind]
- * (File > New > Adjustment Layer, or a saved graphic/MOGRT clip), and CacheKit places
+ * (File > New > Adjustment Layer, or a saved graphic/MOGRT clip), and Keyframe Kit places
  * copies of it at the playhead. Finding and removing layers matches clips by that name.
  *
  * SPIKE (Phase 0): every timeline call below is written against the Premiere UXP API as
@@ -22,6 +22,7 @@ declare const require: (name: string) => any;
  *   SequenceEditor.getEditor, createOverwriteItemAction, createRemoveItemsAction,
  *   Sequence.getSelection / TrackItemSelection.addItem, project.lockedAccess / executeTransaction.
  */
+// Still "CacheKit …" from v0.1, so items users already made keep working.
 export const TEMPLATE_NAMES: Record<LayerKind, string> = {
   adjustment: "CacheKit Adjustment",
   text: "CacheKit Text",
@@ -109,7 +110,7 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
     const editor = ppro.SequenceEditor.getEditor(seq);
     await p.lockedAccess(() => {
       const action = editor.createOverwriteItemAction(item, pos, track, 0);
-      p.executeTransaction((compound: any) => compound.addAction(action), `CacheKit: Add ${kind} layer`);
+      p.executeTransaction((compound: any) => compound.addAction(action), `Keyframe Kit: Add ${kind} layer`);
     });
   }
 
@@ -163,7 +164,7 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
       const editor = ppro.SequenceEditor.getEditor(seq);
       await p.lockedAccess(() => {
         const action = editor.createRemoveItemsAction(selection, false, ppro.Constants.MediaType.ANY);
-        p.executeTransaction((compound: any) => compound.addAction(action), `CacheKit: Remove ${kind} layers`);
+        p.executeTransaction((compound: any) => compound.addAction(action), `Keyframe Kit: Remove ${kind} layers`);
       });
       return { removed: clips.length, skipped: 0 };
     },

@@ -10,10 +10,10 @@
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
-      "@cachekit/core": ["packages/core/src/index.ts"],
-      "@cachekit/ui": ["packages/ui/src/index.ts"]
+      "@kfk/core": ["packages/core/src/index.ts"],
+      "@kfk/ui": ["packages/ui/src/index.ts"]
     },
     "types": ["node"]
   },
-  "include": ["packages/*/src", "packages/*/test", "apps/*/src"]
+  "include": ["packages/*/src", "packages/*/test", "apps/*/src", "apps/*/test", "test", "vitest.config.ts"]
 }

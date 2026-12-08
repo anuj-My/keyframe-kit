@@ -1,26 +1,33 @@
 #!/bin/bash
-# CacheKit installer for After Effects (Mac). Also prepares the Premiere panel.
+# Keyframe Kit installer for After Effects (Mac). Also clears the download flag on the Premiere plugin.
+# Set KFK_TEST=1 to skip `defaults` and the final prompt (used by the automated test).
 cd "$(dirname "$0")" || exit 1
 
-if [ ! -d "ae-cep" ]; then
-  echo "Could not find the ae-cep folder. Keep this file inside the dist folder."
-  read -r -p "Press Enter to close."
+if [ ! -f "ae-cep/CSXS/manifest.xml" ]; then
+  echo "Could not find the ae-cep folder. Unzip everything first and keep this file next to it."
+  [ "$KFK_TEST" = "1" ] || read -r -p "Press Enter to close."
   exit 1
 fi
 
-echo "Installing CacheKit..."
+echo "Installing Keyframe Kit..."
 
-# Allow unsigned panels for every recent AE version.
-for v in 9 10 11 12 13; do
-  defaults write com.adobe.CSXS.$v PlayerDebugMode 1
-done
-killall cfprefsd 2>/dev/null
+# Allow unsigned panels for every recent After Effects version.
+if [ "$KFK_TEST" != "1" ]; then
+  for v in 9 10 11 12 13; do
+    defaults write com.adobe.CSXS.$v PlayerDebugMode 1
+  done
+  killall cfprefsd 2>/dev/null
+fi
 
-# Copy the After Effects panel into place.
-DEST="$HOME/Library/Application Support/Adobe/CEP/extensions/com.cachekit.ae"
-mkdir -p "$(dirname "$DEST")"
-rm -rf "$DEST"
-cp -R ae-cep "$DEST"
+EXT="$HOME/Library/Application Support/Adobe/CEP/extensions"
+DEST="$EXT/com.keyframekit.ae"
+mkdir -p "$EXT"
+# Remove the old CacheKit panel (Keyframe Kit replaces it) and any previous copy.
+rm -rf "$EXT/com.cachekit.ae" "$DEST"
+if ! cp -R ae-cep "$DEST"; then
+  echo "Copy failed. Quit After Effects and run this again."
+  exit 1
+fi
 
 # Remove the "downloaded from the internet" flag so the panels can load.
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null
@@ -28,6 +35,7 @@ xattr -dr com.apple.quarantine premiere-uxp 2>/dev/null
 
 echo ""
 echo "Done!"
-echo "After Effects: quit it fully (Cmd+Q), reopen, then Window > Extensions > CacheKit"
+echo "Quit After Effects fully (Cmd+Q), reopen it, then open Window > Extensions > Keyframe Kit"
 echo ""
-read -r -p "Press Enter to close."
+[ "$KFK_TEST" = "1" ] || read -r -p "Press Enter to close."
+exit 0

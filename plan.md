@@ -1,6 +1,6 @@
-# Plan: "CacheKit" — Premiere Pro & After Effects Utility Plugin
+# Plan: Keyframe Kit (formerly "CacheKit"): Premiere Pro & After Effects Toolkit
 
-> Working name: **CacheKit**. Rename freely.
+> This was the original v0.1 plan for the cache cleaner. v0.2 renamed the project to **Keyframe Kit** and added the motion tool library; see README.md for the current tool list.
 
 ## 1. Goal
 

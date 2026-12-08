@@ -12,7 +12,9 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultText: "Your text",
 };
 
-const KEY = "cachekit.settings.v1";
+const KEY = "keyframekit.settings.v1";
+/** Where the earlier CacheKit release saved settings. Read as a fallback so users keep them. */
+const LEGACY_KEY = "cachekit.settings.v1";
 
 interface KV {
   getItem(k: string): string | null;
@@ -21,7 +23,7 @@ interface KV {
 
 export function loadSettings(store: KV | undefined): Settings {
   try {
-    const raw = store?.getItem(KEY);
+    const raw = store?.getItem(KEY) ?? store?.getItem(LEGACY_KEY);
     if (!raw) return { ...DEFAULT_SETTINGS };
     return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
   } catch {
