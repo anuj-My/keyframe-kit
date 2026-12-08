@@ -2,7 +2,7 @@
 //   node scripts/build.mjs          one-off build
 //   node scripts/build.mjs --watch  rebuild on change
 import * as esbuild from "esbuild";
-import { cpSync, mkdirSync, rmSync, watch as watchDir, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, watch as watchDir, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSX_DIR, joinJsx } from "./jsx.mjs";
@@ -59,4 +59,8 @@ for (const app of apps) {
 
 // Installer scripts and SETUP.txt go next to the panels, so dist/ is ready to zip and share.
 cpSync(join(root, "installers"), join(root, "dist"), { recursive: true });
+// SETUP.txt shows the version, so bug reports say which one people installed.
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const setup = join(root, "dist", "SETUP.txt");
+writeFileSync(setup, readFileSync(setup, "utf8").replaceAll("{{VERSION}}", version));
 console.log("✔ installers → dist/");

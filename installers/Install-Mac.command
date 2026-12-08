@@ -11,9 +11,9 @@ fi
 
 echo "Installing Keyframe Kit..."
 
-# Allow unsigned panels for every recent After Effects version.
+# Allow unsigned panels (PlayerDebugMode) for current and upcoming After Effects versions.
 if [ "$KFK_TEST" != "1" ]; then
-  for v in 9 10 11 12 13; do
+  for v in 9 10 11 12 13 14 15 16; do
     defaults write com.adobe.CSXS.$v PlayerDebugMode 1
   done
   killall cfprefsd 2>/dev/null
