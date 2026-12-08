@@ -1,8 +1,12 @@
 # Keyframe Kit
 
-**A free, open-source toolkit for Adobe After Effects and Premiere Pro.** One panel, twelve tools, the kind of everyday helpers that usually come as separate paid scripts.
+[![CI](https://github.com/anuj-My/keyframe-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/anuj-My/keyframe-kit/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/anuj-My/keyframe-kit)](../../releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Early version.** Every tool is covered by automated tests that run the real scripts against a simulated After Effects (see [Testing](#testing)), but they have not all been tried inside After Effects yet. Try them on a test project first, and please [report anything odd](../../issues).
+**A free, open-source toolkit for Adobe After Effects and Premiere Pro.** One panel, 13 tools, the kind of everyday helpers that usually come as separate paid scripts.
+
+> **Early version.** Every tool is covered by automated tests that run the real scripts against a simulated After Effects (see [Testing](#testing)), but they have not all been tried inside After Effects yet. Try them on a test project first, and please [tell us how it went](../../issues/new/choose).
 
 ## The tools
 
@@ -87,13 +91,14 @@ Most tools work on the **layers you select in the timeline** of the active comp,
 
 ## Development
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+You need [Node.js](https://nodejs.org) 18 or newer. You don't need After Effects to develop or run the tests.
 
 ```bash
 npm install
 npm run check      # typecheck + all tests + build
-npm run build      # → dist/ (both panels + installers, ready to zip)
+npm run build      # → dist/ (both panels + installers)
 npm run watch      # rebuild on save (TypeScript and .jsx)
+npm run release    # → release/Keyframe-Kit-vX.Y.Z.zip
 npm run install:ae # copy dist/ae-cep into your CEP extensions folder
 ```
 
@@ -115,44 +120,26 @@ apps/ae-cep          After Effects (CEP)
   test/                simulated AE (aeMock.ts), tool tests, ES3 checks, end-to-end panel test
 apps/premiere-uxp    Premiere Pro (UXP manifest v5, premierepro adapter)
 installers/          Install/Uninstall scripts + SETUP.txt (copied into dist/)
-scripts/             build.mjs (esbuild → dist/), jsx.mjs (joins host scripts), install-cep.mjs
-test/                release checks: dist layout, versions, and the installers run for real
+scripts/             build, release zip, host-script joiner, local AE install
+test/                release checks: dist layout, versions, installers, release zip
+.github/             CI and release workflows, issue and pull request templates
 ```
-
-### Adding a tool
-
-1. **Script:** add an `kfk_yourTool(opts)` function to a file in `apps/ae-cep/jsx/` (or a new file). Wrap it in `kfk_wrap` and `kfk_undo`, and return a short message for the status bar. Write ES3 only: `var`, no arrow functions, no `JSON`, `Array.map` or `indexOf`. `util.jsx` has helpers such as `kfk_indexOf`, `kfk_sortBy`, `kfk_keys` and `kfk_movePos`. Use match names (`"ADBE Position"`), not display names, so it works in every language.
-2. **UI:** add a definition to `packages/ui/src/tools/catalog.ts` (fields + buttons) and put it in `TOOLS`. The form, saved settings and error display come for free.
-3. **Tests:** add cases to `apps/ae-cep/test/tools.test.ts`. If your script uses an AE API the mock doesn't have yet, extend `aeMock.ts` the way the docs describe it. The UI and end-to-end tests pick up new tools automatically.
 
 ### Testing
 
-`npm test` runs 150+ tests:
+`npm test` runs 150+ tests, and GitHub Actions runs them on Windows, macOS and Linux for every pull request. Each tool's script runs against a **simulated After Effects** (`apps/ae-cep/test/aeMock.ts`). The mock is strict where AE is strict and only allows ES3 built-ins. An end-to-end test clicks every button in the panel, and the installers are run against a temporary profile. The mock is not After Effects, so testing in the real app is still on the list below.
 
-- **Tool scripts** (`apps/ae-cep/test/tools.test.ts`): each tool runs against `aeMock.ts`, a simulated After Effects object model. The mock is strict where AE is strict (keyframed `setValue`, ease dimensions, influence range, locked layers, balanced undo groups). Its built-ins are cut down to ES3, so code that works in Node but not in ExtendScript fails here.
-- **ES3 checks** (`es3.test.ts`): every `.jsx` file parses as ECMAScript 3, with no reserved words and no ES5+ built-ins.
-- **Panel UI** (`packages/ui/test`): library, search, every tool's buttons, saved values and error display.
-- **End to end** (`panel-e2e.test.ts`): the real panel and adapter talk through a fake CEP bridge to the real `host.jsx`. Every button of every tool is clicked.
-- **Release** (`test/release.test.ts`): checks the `dist/` layout and that versions match, then runs the Windows and Mac installers and uninstallers against a temporary profile.
-
-The mock is not After Effects, so a manual pass in the real app is still on the list below.
-
-### Making a release
-
-1. Bump `version` in `package.json` and in both manifests. The release test fails if they disagree.
-2. Run `npm run check`.
-3. Zip the **contents** of `dist/` as `Keyframe-Kit-vX.Y.Z.zip`.
-4. On GitHub, go to **Releases → Draft a new release**, create a tag such as `v0.2.0`, attach the zip and publish.
+**Adding a tool, the test suite, and making a release:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Status
 
-- [x] 12 tools, 150+ automated tests, both plugins build
-- [ ] After Effects: try every tool inside the app (help wanted)
+- [x] 13 tools, 150+ automated tests, CI on Windows, macOS and Linux
+- [ ] After Effects: try every tool inside the app ([help wanted](../../issues/new?template=test_report.yml))
 - [ ] Premiere: verify the UXP timeline calls in `apps/premiere-uxp/src/pproAdapter.ts`
 - [ ] Premiere: apply the layer duration setting
 - [ ] Signed packages (`.zxp` / `.ccx`) for one-click install
 
-Contributions and bug reports are welcome. Please open an issue.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

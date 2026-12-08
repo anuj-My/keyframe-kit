@@ -1,0 +1,67 @@
+name: Bug report
+description: A tool or the installer didn't do what you expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Every action is one undo step, so Ctrl/Cmd + Z should get your project back.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which tool?
+      options:
+        - Grid Layout
+        - Align & Distribute
+        - Anchor Point
+        - Animate In / Out
+        - Ease Keyframes
+        - Stagger Layers
+        - Expression Presets
+        - Camera Shake
+        - Number Counter
+        - Quick Layers
+        - Batch Rename
+        - Layer Utilities
+        - Cache Cleaner
+        - Installer / setup
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - After Effects
+        - Premiere Pro
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: App version, OS and Keyframe Kit version
+      placeholder: "After Effects 2025 (25.1), Windows 11, Keyframe Kit 0.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the exact message from the status bar at the bottom of the panel, if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What was selected (layer types, how many, 2D/3D, parented, keyframed), the tool settings, and which button you clicked.
+      placeholder: |
+        1. Selected 4 footage layers (one is a 3D layer)
+        2. Grid Layout, Fit = Fill cell, Animation = Pop
+        3. Clicked Make grid
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or screen recording (optional)

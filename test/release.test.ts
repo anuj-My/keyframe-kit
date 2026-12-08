@@ -4,6 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, write
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { RELEASE_OPTIONS, crc32, zipDirectory } from "../scripts/zip.mjs";
 
 const root = join(__dirname, "..");
 const dist = join(root, "dist");
@@ -149,5 +150,41 @@ describe.skipIf(!bash)("Mac installer (run with bash)", () => {
     for (const f of ["Install-Mac.command", "Uninstall-Mac.command"]) {
       expect(spawnSync("bash", ["-n", join(dist, f).replace(/\\/g, "/")]).status, f).toBe(0);
     }
+  });
+});
+
+/** Python's zipfile is an independent ZIP reader (preinstalled on CI runners). */
+const python = ["python3", "python"].find((p) => spawnSync(p, ["-c", "import zipfile"]).status === 0);
+
+describe("release zip", () => {
+  it("crc32 matches the standard check value", () => {
+    expect(crc32(Buffer.from("123456789"))).toBe(0xcbf43926);
+  });
+
+  it("is reproducible", () => {
+    expect(zipDirectory(dist, RELEASE_OPTIONS).equals(zipDirectory(dist, RELEASE_OPTIONS))).toBe(true);
+  });
+
+  it.skipIf(!python)("is a valid zip with the files at the root and executable Mac scripts", () => {
+    const file = join(tmp, "release.zip");
+    writeFileSync(file, zipDirectory(dist, RELEASE_OPTIONS));
+    const script = [
+      "import json, sys, zipfile",
+      "z = zipfile.ZipFile(sys.argv[1])",
+      "bad = z.testzip()",
+      "info = {i.filename: [i.external_attr >> 16, len(z.read(i))] for i in z.infolist()}",
+      "print(json.dumps({'bad': bad, 'info': info}))",
+    ].join("\n");
+    const r = spawnSync(python!, ["-c", script, file], { encoding: "utf8" });
+    expect(r.status, r.stderr).toBe(0);
+    const { bad, info } = JSON.parse(r.stdout) as { bad: string | null; info: Record<string, [number, number]> };
+    expect(bad).toBeNull();
+    expect(Object.keys(info)).toContain("SETUP.txt");
+    expect(Object.keys(info)).toContain("ae-cep/CSXS/manifest.xml");
+    expect(Object.keys(info).some((n) => n.startsWith("dist/"))).toBe(false);
+    expect(Object.keys(info)).not.toContain("ae-cep/.debug");
+    expect(info["Install-Mac.command"][0]).toBe(0o100755);
+    expect(info["Install-Windows.bat"][0]).toBe(0o100644);
+    expect(info["ae-cep/jsx/host.jsx"][1]).toBe(readFileSync(join(dist, "ae-cep", "jsx", "host.jsx")).length);
   });
 });
