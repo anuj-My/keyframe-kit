@@ -12,9 +12,9 @@ if not exist "ae-cep\CSXS\manifest.xml" (
 
 echo Installing Keyframe Kit...
 
-REM Allow unsigned panels for every recent After Effects version.
+REM Allow unsigned panels (PlayerDebugMode) for current and upcoming After Effects versions.
 if not "%KFK_TEST%"=="1" (
-  for %%v in (9 10 11 12 13) do reg add HKCU\Software\Adobe\CSXS.%%v /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
+  for %%v in (9 10 11 12 13 14 15 16) do reg add HKCU\Software\Adobe\CSXS.%%v /v PlayerDebugMode /t REG_SZ /d 1 /f >nul
 )
 
 set "EXT=%APPDATA%\Adobe\CEP\extensions"

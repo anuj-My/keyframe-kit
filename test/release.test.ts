@@ -52,6 +52,30 @@ describe("dist layout", () => {
     expect(xml).toContain(`ExtensionBundleVersion="${version}"`);
     expect(xml).toContain(`<Extension Id="com.keyframekit.ae.panel" Version="${version}" />`);
     expect(JSON.parse(read("premiere-uxp", "manifest.json")).version).toBe(version);
+    const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
+    expect([lock.version, lock.packages[""].version]).toEqual([version, version]);
+    expect(readFileSync(join(root, "CHANGELOG.md"), "utf8")).toContain(`## [${version}]`);
+  });
+
+  it("SETUP.txt shows the version and covers the steps people get stuck on", () => {
+    const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
+    const setup = read("SETUP.txt");
+    expect(setup).toContain(`KEYFRAME KIT v${version}`);
+    expect(setup).not.toContain("{{");
+    expect(setup).toContain("Extract All"); // unzip on Windows
+    expect(setup).toContain("CAN'T FIND IT IN THE MENU?");
+    expect(setup).toContain("Extensions (Legacy)");
+    expect(setup).toContain("com.keyframekit.ae"); // where to look
+    expect(setup).toContain("Uninstall-Mac.command");
+    expect(setup).toContain("Developer Mode");
+    // Plain ASCII and short lines: readable in Notepad and TextEdit without wrapping.
+    expect(setup).toMatch(/^[\x09\x0a\x0d\x20-\x7e]*$/);
+    expect(Math.max(...setup.split(/\r?\n/).map((l) => l.length))).toBeLessThanOrEqual(90);
+  });
+
+  it("installers allow unsigned panels up to CSXS 16 on both platforms", () => {
+    expect(read("Install-Windows.bat")).toContain("for %%v in (9 10 11 12 13 14 15 16) do reg add HKCU\\Software\\Adobe\\CSXS.%%v");
+    expect(read("Install-Mac.command")).toContain("for v in 9 10 11 12 13 14 15 16; do");
   });
 
   it("AE manifest points at files that exist and the debug file uses the same panel id", () => {

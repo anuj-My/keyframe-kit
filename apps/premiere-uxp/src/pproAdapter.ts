@@ -14,6 +14,7 @@ declare const require: (name: string) => any;
  *
  * Creating an adjustment layer or a graphic through the API is limited, so v1 uses
  * TEMPLATE ITEMS: the user creates one project item named exactly TEMPLATE_NAMES[kind]
+ * (the v0.1 names in LEGACY_TEMPLATE_NAMES also work)
  * (File > New > Adjustment Layer, or a saved graphic/MOGRT clip), and Keyframe Kit places
  * copies of it at the playhead. Finding and removing layers matches clips by that name.
  *
@@ -22,11 +23,21 @@ declare const require: (name: string) => any;
  *   SequenceEditor.getEditor, createOverwriteItemAction, createRemoveItemsAction,
  *   Sequence.getSelection / TrackItemSelection.addItem, project.lockedAccess / executeTransaction.
  */
-// Still "CacheKit …" from v0.1, so items users already made keep working.
 export const TEMPLATE_NAMES: Record<LayerKind, string> = {
+  adjustment: "Keyframe Kit Adjustment",
+  text: "Keyframe Kit Text",
+};
+
+/** Names from v0.1 (CacheKit), still accepted so projects set up back then keep working. */
+export const LEGACY_TEMPLATE_NAMES: Record<LayerKind, string> = {
   adjustment: "CacheKit Adjustment",
   text: "CacheKit Text",
 };
+
+/** True if a project item with this name is the template for `kind` (new or legacy name). */
+export function isTemplateName(kind: LayerKind, name: unknown): boolean {
+  return name === TEMPLATE_NAMES[kind] || name === LEGACY_TEMPLATE_NAMES[kind];
+}
 
 export function createPproAdapter(env: PathEnv): IHostAdapter {
   const ppro = require("premierepro");
@@ -43,14 +54,14 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
     return s;
   }
 
-  /** Depth-first search of the project panel for an item with this exact name. */
-  async function findProjectItem(p: any, name: string): Promise<any | undefined> {
+  /** Depth-first search of the project panel for the template item of `kind`. */
+  async function findProjectItem(p: any, kind: LayerKind): Promise<any | undefined> {
     const stack = [await p.getRootItem()];
     while (stack.length) {
       const folder = stack.pop();
       const items: any[] = (await folder.getItems?.()) ?? [];
       for (const item of items) {
-        if (item.name === name) return item;
+        if (isTemplateName(kind, item.name)) return item;
         const asFolder = ppro.FolderItem?.cast ? ppro.FolderItem.cast(item) : item;
         if (asFolder && typeof asFolder.getItems === "function") stack.push(asFolder);
       }
@@ -60,7 +71,6 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
 
   /** All clips on video tracks whose project item is the template for `kind`. */
   async function findClips(seq: any, kind: LayerKind): Promise<any[]> {
-    const name = TEMPLATE_NAMES[kind];
     const out: any[] = [];
     const count: number = await seq.getVideoTrackCount();
     for (let i = 0; i < count; i++) {
@@ -68,7 +78,7 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
       const items: any[] = (await track.getTrackItems(ppro.Constants.TrackItemType.CLIP, false)) ?? [];
       for (const item of items) {
         const pi = await item.getProjectItem();
-        if (pi?.name === name) out.push(item);
+        if (isTemplateName(kind, pi?.name)) out.push(item);
       }
     }
     return out;
@@ -97,7 +107,7 @@ export function createPproAdapter(env: PathEnv): IHostAdapter {
   async function placeTemplate(kind: LayerKind): Promise<void> {
     const p = await project();
     const seq = await sequence(p);
-    const item = await findProjectItem(p, TEMPLATE_NAMES[kind]);
+    const item = await findProjectItem(p, kind);
     if (!item) {
       throw new Error(
         kind === "adjustment"

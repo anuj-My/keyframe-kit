@@ -5,6 +5,24 @@ Each section below becomes the notes of its GitHub release.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-08
+
+A clearer setup guide, so installing goes right the first time. The tools are unchanged.
+
+### Setup guide (`SETUP.txt` and README)
+- **Unzipping:** step-by-step for Windows (right-click → Extract All) and Mac. Running the installer from inside the zip was the most likely way to get stuck.
+- **New "Can't find it in the menu?" section:** fully quitting After Effects, the **Window → Extensions (Legacy)** menu on newer versions, where the installed folder should be, and where to get help.
+- **Mac:** clearer Terminal steps, and the uninstall instructions now work (double-clicking the uninstaller is blocked by macOS).
+- **Premiere Pro:** marked as optional and for advanced users, with the Developer Mode step that was missing.
+- `SETUP.txt` now shows the version number.
+
+### Fixed
+- The installers now also allow unsigned panels for CSXS 14–16, so the panel keeps loading in upcoming After Effects versions.
+- Premiere template items are now named `Keyframe Kit Adjustment` and `Keyframe Kit Text`. The old `CacheKit …` names keep working.
+
+### Install
+Download `Keyframe-Kit-v0.2.1.zip` below (not "Source code"), unzip it, and open `SETUP.txt`.
+
 ## [0.2.0] - 2026-12-08
 
 **CacheKit is now Keyframe Kit**: one panel with a library of 13 tools for After Effects and Premiere Pro.
@@ -35,5 +53,6 @@ Download `Keyframe-Kit-v0.2.0.zip` below (not "Source code"), unzip it, and open
 
 First version as **CacheKit**: Cache Cleaner and Quick Layers for After Effects and Premiere Pro. It was never published as a GitHub release.
 
-[Unreleased]: https://github.com/anuj-My/keyframe-kit/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/anuj-My/keyframe-kit/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/anuj-My/keyframe-kit/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/anuj-My/keyframe-kit/releases/tag/v0.2.0

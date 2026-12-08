@@ -34,28 +34,48 @@ Every After Effects action is **one undo step** (Ctrl/Cmd + Z), and locked layer
 
 ### ⬇️ [Download Keyframe Kit (latest release)](../../releases/latest)
 
-1. On the release page, under **Assets**, download `Keyframe-Kit-vX.Y.Z.zip`. Don't use the "Source code" downloads. They contain only the code, not the ready-to-install plugin.
-2. Unzip it and keep all the files together.
-3. Follow the steps below. They are also in **`SETUP.txt`** inside the zip.
+**1. Download and unzip**
+- On the release page, under **Assets**, download `Keyframe-Kit-vX.Y.Z.zip`. Don't use the "Source code" downloads; they contain only the code, not the ready-to-install plugin.
+- **Windows:** right-click the zip → **Extract All…** → **Extract**. The installer doesn't work from inside the zip.
+- **Mac:** double-click the zip.
 
-### After Effects (2021 or newer)
+**2. Install for After Effects (2021 or newer)**
 
 **Windows**
-1. Double-click `Install-Windows.bat`. If Windows shows a blue warning, click **More info → Run anyway**.
-2. Restart After Effects, then go to **Window → Extensions → Keyframe Kit**.
+1. Close After Effects.
+2. Double-click `Install-Windows.bat`. If you see *"Windows protected your PC"*, click **More info → Run anyway**.
+3. When the window says **Done!**, press any key to close it.
+4. Open After Effects and go to **Window → Extensions → Keyframe Kit**.
 
 **Mac**
-1. Open **Terminal** (Cmd + Space, type "Terminal", press Enter).
-2. Type `bash` and a space, drag `Install-Mac.command` into the Terminal window, then press **Enter**.
-3. Quit After Effects (Cmd + Q), reopen it, then go to **Window → Extensions → Keyframe Kit**.
+1. Quit After Effects (Cmd + Q).
+2. Open **Terminal** (Cmd + Space, type `Terminal`, press Enter).
+3. Type `bash` followed by **one space**. Don't press Enter yet.
+4. Drag `Install-Mac.command` from the unzipped folder into the Terminal window, then press **Enter**. Wait until it says **Done!**
+5. Open After Effects and go to **Window → Extensions → Keyframe Kit**.
 
-Updating works the same way: run the installer from the new zip. It also removes the older **CacheKit** panel, which Keyframe Kit replaces. To remove Keyframe Kit, run `Uninstall-Windows.bat` or `Uninstall-Mac.command`.
+The same steps are in **`SETUP.txt`** inside the zip.
+
+<details>
+<summary><b>Can't find it in the menu?</b></summary>
+
+- Quit After Effects completely and reopen it. On Mac use Cmd + Q; closing the window isn't enough.
+- On some newer versions the menu is **Window → Extensions (Legacy) → Keyframe Kit**.
+- Run the installer again and check that it says **Done!**. If it says *"Could not find the ae-cep folder"*, unzip first (step 1).
+- Check that this folder exists:
+  - Windows: `%APPDATA%\Adobe\CEP\extensions\com.keyframekit.ae` (paste it into the File Explorer address bar)
+  - Mac: `~/Library/Application Support/Adobe/CEP/extensions/com.keyframekit.ae` (Finder → **Go → Go to Folder…**)
+- Still stuck? [Open an issue](../../issues/new?template=bug_report.yml) with your After Effects and OS versions.
+</details>
+
+**Update:** run the installer from the new zip. It replaces the old version and also removes the older **CacheKit** panel.
+**Remove:** Windows: double-click `Uninstall-Windows.bat`. Mac: same Terminal steps as installing, but drag `Uninstall-Mac.command`.
 
 <details>
 <summary>What the installer does / manual install</summary>
 
 The installer:
-- sets `PlayerDebugMode = 1` for CSXS versions 9–13, which lets After Effects load panels that aren't signed
+- sets `PlayerDebugMode = 1` for CSXS versions 9–16 (current and upcoming After Effects), which lets After Effects load panels that aren't signed
 - copies the `ae-cep` folder into the CEP extensions folder as `com.keyframekit.ae`:
   - Windows: `%APPDATA%\Adobe\CEP\extensions\`
   - Mac: `~/Library/Application Support/Adobe/CEP/extensions/`
@@ -66,16 +86,19 @@ To do the same by hand:
 - **Mac:** run `defaults write com.adobe.CSXS.12 PlayerDebugMode 1`, using the number that matches your After Effects version, then copy the folder.
 </details>
 
-### Premiere Pro (25.6 or newer)
+### Premiere Pro (optional, for advanced users)
 
-Premiere gets **Cache Cleaner** and **Quick Layers**. The motion tools rely on After Effects scripting, which Premiere doesn't have.
+Premiere gets 2 of the 13 tools: **Cache Cleaner** and **Quick Layers**. The motion tools rely on After Effects scripting, which Premiere doesn't have. Installing needs Adobe's developer tool, and you have to load the plugin again each time Premiere starts. Needs Premiere Pro 25.6 or newer.
 
-1. Install **UXP Developer Tool** from the Creative Cloud app (under *All apps*).
-2. Open it, click **Add Plugin**, and pick `premiere-uxp/manifest.json` from the unzipped folder.
-3. With Premiere open, click **Load**. Click **Load** again each time you restart Premiere.
-4. In each Premiere project, create these once:
-   - **File → New → Adjustment Layer**, renamed to `CacheKit Adjustment`
-   - a text graphic in the Project panel named `CacheKit Text`
+1. In the Creative Cloud app, go to **All apps** and install **UXP Developer Tool**.
+2. Open it. If it asks to enable **Developer Mode**, click **Enable** (your computer may ask for an admin password).
+3. Click **Add Plugin** and pick `premiere-uxp/manifest.json` from the unzipped folder.
+4. Open Premiere, then in UXP Developer Tool click **••• → Load** next to Keyframe Kit. Repeat this after every Premiere restart.
+5. For Quick Layers, create these once in each Premiere project:
+   - **File → New → Adjustment Layer**, renamed to `Keyframe Kit Adjustment`
+   - a text graphic in the Project panel, renamed to `Keyframe Kit Text`
+
+   (Projects set up with the old `CacheKit Adjustment` / `CacheKit Text` names keep working.)
 
 ---
 

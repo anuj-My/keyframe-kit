@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.keyframekit.ae" ExtensionBundleVersion="0.2.0" ExtensionBundleName="Keyframe Kit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.keyframekit.ae" ExtensionBundleVersion="0.2.1" ExtensionBundleName="Keyframe Kit" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ExtensionList>
-    <Extension Id="com.keyframekit.ae.panel" Version="0.2.0" />
+    <Extension Id="com.keyframekit.ae.panel" Version="0.2.1" />
   </ExtensionList>
   <ExecutionEnvironment>
     <HostList>
